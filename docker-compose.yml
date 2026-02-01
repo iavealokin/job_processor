@@ -1,0 +1,31 @@
+  services:
+    app:
+      build: .
+      ports:
+        - "8080:8080"
+      depends_on:
+        - postgres
+        - redis
+      environment:
+        HTTP_PORT: "8080"
+        DB_HOST: "postgres"
+        DB_PORT: "5432"
+        DB_USERNAME: "user"
+        DB_PASSWORD: "pass"
+        DB_NAME: "jobs"
+        SSL_MODE: "disable"
+        LOG_LEVEL: "info"
+
+    postgres:
+      image: postgres:15
+      environment:
+        POSTGRES_USER: user
+        POSTGRES_PASSWORD: pass
+        POSTGRES_DB: jobs
+      ports:
+        - "5464:5432"
+
+    redis:
+      image: redis:7
+      ports:
+        - "6379:6379"
